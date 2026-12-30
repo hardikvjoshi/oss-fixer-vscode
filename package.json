@@ -1,0 +1,20 @@
+{
+  "name": "oss-fixer", "displayName": "OSS Fixer", "publisher": "local", "version": "0.0.1",
+  "license": "MIT",
+  "description": "Scans dependencies and fixes OSS vulnerabilities with the VS Code agent",
+  "engines": { "vscode": "^1.109.3" },
+  "main": "./out/extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "extensionDependencies": ["vscode.git"],
+  "contributes": {
+    "commands": [{ "command": "ossFixer.fix", "title": "OSS Fixer: Fix Vulnerabilities" }],
+    "configuration": { "title": "OSS Fixer", "properties": {
+      "ossFixer.runOnStage": { "type": "boolean", "default": true, "description": "Run when staged dependency files have vulnerabilities." } } },
+    "languageModelTools": [{ "name": "ossFixer_scan", "toolReferenceName": "ossScan", "displayName": "Scan OSS dependencies",
+      "modelDescription": "Scans the workspace for vulnerable Java, Python and JavaScript dependencies and lists fixed versions. Use before and after upgrading.",
+      "canBeReferencedInPrompt": true, "inputSchema": { "type": "object", "properties": {} } }],
+    "chatSkills": [{ "path": "./skills/fix-oss-vulns/SKILL.md" }]
+  },
+  "scripts": { "vscode:prepublish": "tsc -p ." },
+  "devDependencies": { "typescript": "5.6.3", "@types/vscode": "1.109.0", "@types/node": "22.10.0" }
+}

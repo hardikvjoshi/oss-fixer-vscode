@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+
+# Build output and packaged extensions
+out/
+dist/
+*.vsix
+*.tsbuildinfo
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+credentials*
+secrets*
+.npmrc
+.yarnrc
+.pypirc
+
+# VS Code workspace setup
+.vscode/
+.history/
+*.code-workspace
+
+# Test and coverage output
+coverage/
+.nyc_output/
+*.lcov
+
+# Logs and caches
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.cache/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+*~
+
